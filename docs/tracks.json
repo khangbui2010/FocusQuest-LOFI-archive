@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-13",
   "tracks": [
     {
       "id": "purrple-cat-twilight-market",
@@ -12,7 +12,8 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://purrplecat.com",
-      "modified": false
+      "modified": false,
+      "attribution": "Music by Purrple Cat (purrplecat.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "purrple-cat-rooftop-rendezvous",
@@ -24,7 +25,8 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://purrplecat.com",
-      "modified": false
+      "modified": false,
+      "attribution": "Music by Purrple Cat (purrplecat.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "purrple-cat-lonely",
@@ -36,7 +38,8 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://purrplecat.com",
-      "modified": false
+      "modified": false,
+      "attribution": "Music by Purrple Cat (purrplecat.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "purrple-cat-walking-to-the-park-at-3am",
@@ -48,7 +51,8 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://purrplecat.com",
-      "modified": false
+      "modified": false,
+      "attribution": "Music by Purrple Cat (purrplecat.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "purrple-cat-starlit-beach",
@@ -60,7 +64,8 @@
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://purrplecat.com",
-      "modified": false
+      "modified": false,
+      "attribution": "Music by Purrple Cat (purrplecat.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "holizna-cc0-into-the-mist",
@@ -72,7 +77,8 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "sourceUrl": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi",
-      "modified": false
+      "modified": false,
+      "attribution": "HoliznaCC0 — Public Domain Lofi (Free Music Archive: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi), dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "holizna-cc0-before-everything",
@@ -84,7 +90,8 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "sourceUrl": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi",
-      "modified": false
+      "modified": false,
+      "attribution": "HoliznaCC0 — Public Domain Lofi (Free Music Archive: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi), dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "holizna-cc0-theta-frequency",
@@ -96,7 +103,8 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "sourceUrl": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi",
-      "modified": false
+      "modified": false,
+      "attribution": "HoliznaCC0 — Public Domain Lofi (Free Music Archive: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi), dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "holizna-cc0-birds",
@@ -108,7 +116,8 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "sourceUrl": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi",
-      "modified": false
+      "modified": false,
+      "attribution": "HoliznaCC0 — Public Domain Lofi (Free Music Archive: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi), dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "holizna-cc0-when-time-called-me-darling",
@@ -120,7 +129,8 @@
       "license": "CC0-1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "sourceUrl": "https://freemusicarchive.org/music/holiznacc0/public-domain-lofi",
-      "modified": false
+      "modified": false,
+      "attribution": "HoliznaCC0 — Public Domain Lofi (Free Music Archive: https://freemusicarchive.org/music/holiznacc0/public-domain-lofi), dedicated to the public domain under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
       "id": "ikkun-barradeen-whisper",
@@ -132,7 +142,8 @@
       "license": "CC-BY-SA-3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en_US",
       "sourceUrl": "https://soundcloud.com/ikkunwastaken",
-      "modified": false
+      "modified": false,
+      "attribution": "whisper by ikkun (ex. Barradeen) | https://soundcloud.com/ikkunwastaken — Royalty Free Music by https://www.free-stock-music.com — Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0): https://creativecommons.org/licenses/by-sa/3.0/deed.en_US"
     },
     {
       "id": "musicbyaden-stopping-by-the-cafe",
@@ -144,7 +155,8 @@
       "license": "CC-BY-SA-3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://audiolibrary.com.co/musicbyaden/stopping-by-the-cafe",
-      "modified": false
+      "modified": false,
+      "attribution": "Stopping By The Café by MusicbyAden | https://soundcloud.com/musicbyaden — Free Download / Stream: https://links.al/zVz — Music promoted by Audio Library: https://links.al/youtube — Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0): https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "id": "muciojad-fridge",
@@ -156,7 +168,8 @@
       "license": "CC-BY-SA-3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "sourceUrl": "https://audiolibrary.com.co/muciojad/fridge",
-      "modified": false
+      "modified": false,
+      "attribution": "Fridge by Muciojad | https://soundcloud.com/muciojad — Free Download / Stream: https://links.al/hIS — Music promoted by Audio Library: https://links.al/youtube — Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0): https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
       "id": "snoozybeats-chill-days",
@@ -168,7 +181,8 @@
       "license": "CC-BY-3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
       "sourceUrl": "https://audiolibrary.com.co/snoozybeats/chill-days",
-      "modified": false
+      "modified": false,
+      "attribution": "chill days by Snoozybeats | https://soundcloud.com/snoozybeats — Free Download / Stream: https://links.al/oaC — Music promoted by Audio Library: https://links.al/youtube — Creative Commons — Attribution 3.0 Unported — CC BY 3.0: https://creativecommons.org/licenses/by/3.0/"
     }
   ]
 }

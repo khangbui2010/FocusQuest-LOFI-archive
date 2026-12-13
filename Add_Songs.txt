@@ -21,7 +21,7 @@ Với MỖI bài mới tôi upload (theo bảng ở cuối):
 4. KHÔNG tạo, sửa hay xóa docs/tracks.json, docs/LICENSES.md, các file trong docs/meta/ của bài khác, hay bất kỳ file nào khác. Chỉ THÊM file mới. GitHub Action sẽ tự gộp thành tracks.json.
 5. Cuối cùng liệt kê: các file bạn đã thêm (đường dẫn + dung lượng), và xác nhận không có file cũ nào bị thay đổi.
 
-BẢNG BÀI MỚI:
+BẢNG BÀI MỚI (MẪU):
 | id | title | artist | album | durationSec | file | license | licenseUrl | sourceUrl | modified |
 |---|---|---|---|---|---|---|---|---|---|
 | <<điền>> | | | | | | | | | false |

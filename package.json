@@ -5,10 +5,14 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
+    "upload": "node tools/uploader/server.mjs",
     "build": "node scripts/build-catalog.mjs",
-    "lint": "node --check server.js && node --check scripts/build-catalog.mjs"
+    "test": "node --test tools/uploader/tests/*.test.mjs",
+    "lint": "node --check server.js && node --check scripts/build-catalog.mjs && node --check tools/uploader/catalog-ops.mjs && node --check tools/uploader/server.mjs && node --check tools/uploader/public/app.js"
   },
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "music-metadata": "^13.4.0"
   }
 }

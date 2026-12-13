@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FocusQuest LOFI Archive — Trình quản lý nhạc cục bộ</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <script id="uploader-config" type="application/json">__UPLOADER_CONFIG__</script>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>FocusQuest LOFI Archive</h1>
+        <p class="subtitle">Công cụ cục bộ thêm &amp; xóa nhạc (chỉ chạy trên 127.0.0.1)</p>
+      </div>
+      <div class="catalog-badge" id="catalog-summary">Đang tải...</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Chức năng">
+      <button type="button" class="tab-btn active" data-tab="add" id="tab-btn-add" role="tab" aria-selected="true">
+        Thêm bài mới
+      </button>
+      <button type="button" class="tab-btn" data-tab="library" id="tab-btn-library" role="tab" aria-selected="false">
+        Thư viện
+      </button>
+    </nav>
+
+    <div id="global-alert" class="alert hidden" role="status"></div>
+    <div id="partial-clone-alert" class="alert alert-warn hidden" role="status"></div>
+    <div id="remote-behind-alert" class="alert alert-warn hidden" role="status"></div>
+
+    <!-- TAB 1: THÊM BÀI MỚI -->
+    <section id="tab-add" class="tab-panel active">
+      <div class="card">
+        <h2>1. Chọn tệp nhạc MP3</h2>
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <p>Kéo thả tệp <strong>.mp3</strong> vào đây hoặc bấm để chọn tệp</p>
+          <p class="hint" id="upload-limit-hint">Giới hạn tối đa 30 MB · Chỉ nhận định dạng MP3</p>
+          <input type="file" id="file-input" accept=".mp3,audio/mpeg" class="visually-hidden" />
+          <button type="button" id="pick-file-btn" class="btn btn-secondary">Chọn tệp .mp3</button>
+        </div>
+
+        <div id="file-preview-box" class="file-preview hidden">
+          <div class="file-meta-row">
+            <div>
+              <strong>Tệp đã chọn:</strong> <span id="ro-original-file"></span>
+              <span class="muted" id="ro-file-size"></span>
+            </div>
+            <div class="muted">SHA-256: <code id="ro-sha256"></code></div>
+          </div>
+          <audio id="local-audio-preview" controls preload="metadata"></audio>
+          <div id="source-hints-box" class="hints-box hidden"></div>
+          <div id="duplicate-sha-banner" class="alert alert-error hidden"></div>
+        </div>
+      </div>
+
+      <form id="track-form" class="card" novalidate>
+        <h2>2. Thông tin &amp; Giấy phép</h2>
+
+        <div id="catalog-limit-banner" class="alert alert-error hidden"></div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="input-title">Title <span class="req">*</span></label>
+            <input type="text" id="input-title" maxlength="200" required placeholder="Tên bài hát" />
+            <div class="field-error" id="err-title"></div>
+          </div>
+
+          <div class="field">
+            <label for="input-artist">Artist <span class="req">*</span></label>
+            <input type="text" id="input-artist" maxlength="200" required placeholder="Tên nghệ sĩ" />
+            <div class="field-error" id="err-artist"></div>
+          </div>
+
+          <div class="field">
+            <label for="input-album">Album <span class="muted">(tùy chọn)</span></label>
+            <input type="text" id="input-album" maxlength="200" placeholder="Tên album (có thể để trống)" />
+            <div class="field-error" id="err-album"></div>
+          </div>
+
+          <div class="field">
+            <label for="input-license">License <span class="req">*</span></label>
+            <select id="input-license" required>
+              <option value="">-- Chọn giấy phép --</option>
+              <option value="CC0-1.0">CC0-1.0 (Public Domain)</option>
+              <option value="CC-BY-4.0">CC-BY-4.0</option>
+              <option value="CC-BY-3.0">CC-BY-3.0</option>
+              <option value="CC-BY-SA-3.0">CC-BY-SA-3.0</option>
+              <option value="CC-BY-SA-4.0">CC-BY-SA-4.0</option>
+            </select>
+            <div class="field-error" id="err-license"></div>
+          </div>
+
+          <div class="field field-full">
+            <label for="ro-license-url">licenseUrl <span class="muted">(tự điền theo giấy phép)</span></label>
+            <input type="text" id="ro-license-url" readonly class="readonly-input" placeholder="Chọn giấy phép để hiển thị URL" />
+            <div class="field-error" id="err-licenseUrl"></div>
+          </div>
+
+          <div class="field field-full">
+            <label for="input-source-url">sourceUrl <span class="req">*</span></label>
+            <input type="url" id="input-source-url" maxlength="500" required placeholder="https://..." />
+            <div class="field-error" id="err-sourceUrl"></div>
+          </div>
+
+          <div class="field field-full">
+            <div class="label-row">
+              <label for="input-attribution">
+                Attribution <span id="attr-req-badge" class="req">*</span>
+              </label>
+              <button type="button" id="regen-attr-btn" class="btn btn-small btn-secondary">
+                Tạo lại gợi ý
+              </button>
+            </div>
+            <textarea id="input-attribution" rows="3" maxlength="500" placeholder="Câu ghi công đầy đủ"></textarea>
+            <div class="field-error" id="err-attribution"></div>
+          </div>
+
+          <div class="field field-full checkbox-field">
+            <label class="checkbox-label">
+              <input type="checkbox" id="input-modified" />
+              <span>Đã chỉnh sửa so với bản gốc (<code>modified</code>)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="readonly-box">
+          <h3>Thông tin tự sinh (chỉ đọc)</h3>
+          <div class="ro-grid">
+            <div><span class="muted">id:</span> <code id="ro-id">—</code></div>
+            <div><span class="muted">durationSec:</span> <code id="ro-duration">—</code></div>
+            <div class="ro-file-wrap"><span class="muted">file đích:</span> <code id="ro-target-file">—</code></div>
+          </div>
+          <div class="field-error" id="err-id"></div>
+          <div class="field-error" id="err-durationSec"></div>
+          <div class="field-error" id="err-file"></div>
+        </div>
+
+        <div id="duplicate-artist-title-box" class="alert alert-warn hidden">
+          <div id="duplicate-artist-title-msg"></div>
+          <label class="checkbox-label mt-sm">
+            <input type="checkbox" id="confirm-duplicate-artist-title" />
+            <span>Tôi xác nhận vẫn muốn thêm bài này dù trùng cặp (Artist, Title)</span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-review-btn" class="btn btn-primary">
+            Submit (Xem lại trước khi ghi)
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 2: THƯ VIỆN -->
+    <section id="tab-library" class="tab-panel hidden">
+      <div class="card">
+        <div class="library-header">
+          <div>
+            <h2>Thư viện nhạc hiện có</h2>
+            <p class="muted" id="library-count-text">0 bài</p>
+          </div>
+          <div class="library-actions">
+            <button type="button" id="delete-selected-btn" class="btn btn-danger" disabled>
+              Xóa bài đã chọn (<span id="selected-count">0</span>)
+            </button>
+            <button type="button" id="delete-all-btn" class="btn btn-danger-outline" disabled>
+              Xóa tất cả
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="library-table">
+            <thead>
+              <tr>
+                <th class="col-check">
+                  <input type="checkbox" id="select-all-checkbox" aria-label="Chọn tất cả" />
+                </th>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>License</th>
+                <th>Thời lượng</th>
+                <th>Tên tệp</th>
+                <th>Nghe thử</th>
+              </tr>
+            </thead>
+            <tbody id="library-tbody"></tbody>
+          </table>
+        </div>
+        <div id="library-empty-state" class="empty-state hidden">
+          Kho nhạc hiện đang trống (<code>tracks: []</code>). Hãy chuyển sang tab "Thêm bài mới" để thêm nhạc.
+        </div>
+      </div>
+    </section>
+
+    <!-- GIT PANEL (tùy chọn, mặc định ẩn/tắt cho tới khi có thao tác ghi/xóa) -->
+    <section id="git-panel" class="card hidden">
+      <div class="git-header">
+        <div>
+          <h2>Git cục bộ (tùy chọn)</h2>
+          <p class="muted">Chỉ thao tác đúng các tệp vừa thêm/xóa, không tự động push.</p>
+        </div>
+        <button type="button" id="git-toggle-btn" class="btn btn-small btn-secondary">Mở bảng Git</button>
+      </div>
+      <div id="git-body" class="hidden">
+        <div class="git-paths">
+          <strong>Các tệp trong phạm vi thao tác:</strong>
+          <ul id="git-affected-list"></ul>
+        </div>
+        <pre id="git-diff-stat" class="code-box"></pre>
+        <div id="git-unavailable-note" class="alert alert-warn hidden"></div>
+        <div id="git-controls">
+          <div class="field">
+            <label for="git-commit-msg">Thông điệp Commit</label>
+            <input type="text" id="git-commit-msg" maxlength="500" />
+          </div>
+          <div class="git-buttons">
+            <button type="button" id="git-commit-btn" class="btn btn-primary">Commit</button>
+            <button type="button" id="git-push-btn" class="btn btn-secondary" disabled>Push</button>
+            <button type="button" id="git-reapply-btn" class="btn btn-secondary hidden">Gỡ MP3 khỏi đĩa (sparse-checkout reapply)</button>
+          </div>
+        </div>
+        <pre id="git-output" class="code-box hidden"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL XEM LẠI KHI THÊM BÀI -->
+  <div id="review-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="modal-card">
+      <h2 id="review-modal-title">Xem lại trước khi ghi vào repo</h2>
+      <p class="muted">Kiểm tra kỹ thông tin sau trước khi ghi nguyên tử xuống đĩa:</p>
+      <div class="review-item">
+        <strong>Tệp MP3 đích:</strong> <code id="rev-mp3-path"></code>
+      </div>
+      <div class="review-item">
+        <strong>Tệp metadata:</strong> <code id="rev-meta-path"></code>
+      </div>
+      <div class="review-item">
+        <strong>Bản ghi JSON sẽ sinh:</strong>
+        <pre id="rev-json-preview" class="code-box"></pre>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="rev-cancel-btn" class="btn btn-secondary">Quay lại sửa</button>
+        <button type="button" id="rev-confirm-btn" class="btn btn-primary">Xác nhận ghi vào repo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN XÓA BÀI -->
+  <div id="delete-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card">
+      <h2 id="delete-modal-title">Xác nhận xóa bài hát</h2>
+      <p id="del-summary-text"></p>
+      <ul id="del-file-list" class="del-file-list"></ul>
+      <div id="del-empty-warning" class="alert alert-warn hidden"></div>
+      <div id="del-confirm-all-box" class="field hidden">
+        <label for="del-confirm-input">Nhập đúng cụm <code>XOA</code> để xác nhận xóa tất cả:</label>
+        <input type="text" id="del-confirm-input" autocomplete="off" placeholder="XOA" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="del-cancel-btn" class="btn btn-secondary">Hủy</button>
+        <button type="button" id="del-confirm-btn" class="btn btn-danger">Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN GIT PUSH -->
+  <div id="push-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="push-modal-title">
+    <div class="modal-card">
+      <h2 id="push-modal-title">Xác nhận Git Push</h2>
+      <p>Bạn có chắc chắn muốn chạy <code>git push</code> lên remote mặc định không? (Không sử dụng <code>--force</code>.)</p>
+      <div class="modal-actions">
+        <button type="button" id="push-cancel-btn" class="btn btn-secondary">Hủy</button>
+        <button type="button" id="push-confirm-btn" class="btn btn-primary">Xác nhận Push</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

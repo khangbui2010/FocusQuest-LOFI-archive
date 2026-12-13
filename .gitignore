@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+tools/uploader/.tmp/
+*.tmp.*
+.env
+.env.*
+!.env.example
+coverage/
+.nyc_output/
