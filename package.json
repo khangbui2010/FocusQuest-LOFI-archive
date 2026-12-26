@@ -7,8 +7,9 @@
     "start": "node server.js",
     "upload": "node tools/uploader/server.mjs",
     "build": "node scripts/build-catalog.mjs",
-    "test": "node --test tools/uploader/tests/*.test.mjs",
-    "lint": "node --check server.js && node --check scripts/build-catalog.mjs && node --check tools/uploader/catalog-ops.mjs && node --check tools/uploader/server.mjs && node --check tools/uploader/public/app.js"
+    "verify:ambience": "node scripts/verify-ambience.mjs",
+    "test": "node --test tools/uploader/tests/*.test.mjs scripts/tests/*.test.mjs",
+    "lint": "node --check server.js && node --check scripts/build-catalog.mjs && node --check scripts/verify-ambience.mjs && node --check tools/uploader/catalog-ops.mjs && node --check tools/uploader/server.mjs && node --check tools/uploader/public/app.js"
   },
   "dependencies": {
     "express": "^5.3.0",

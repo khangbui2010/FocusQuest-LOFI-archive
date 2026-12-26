@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "v1",
+  "channels": [
+    {
+      "id": "rain",
+      "file": "rain.ogg",
+      "codec": "ogg-opus",
+      "channels": 1,
+      "sampleRate": 48000,
+      "loopStartSec": 0,
+      "loopEndSec": 10.5663,
+      "fileDurationSec": 11.0663,
+      "bytes": 62618,
+      "sha256": "d866cf9e87748b9c586011969cd16f0f9daa7fee9307e944fb52c3da8336fa1f",
+      "layers": [
+        {
+          "rate": 1.0,
+          "gain": 0.7071,
+          "startOffsetSec": 0.0
+        },
+        {
+          "rate": 0.967,
+          "gain": 0.7071,
+          "startOffsetSec": 4.1
+        }
+      ],
+      "title": "Rain on Window Loop",
+      "creator": "alxl",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://opengameart.org/content/rain-on-window-loop",
+      "modified": true,
+      "attribution": "\"Rain on Window Loop\" by alxl (OpenGameArt, https://opengameart.org/content/rain-on-window-loop), CC0 1.0. Modified for Focus Quest: mono, 0.3 s baked loop crossfade, high-pass 20 Hz, level adjusted, Opus 48 kbps."
+    },
+    {
+      "id": "wind",
+      "file": "wind.ogg",
+      "codec": "ogg-opus",
+      "channels": 1,
+      "sampleRate": 48000,
+      "loopStartSec": 0,
+      "loopEndSec": 48.4877,
+      "fileDurationSec": 48.9877,
+      "bytes": 303550,
+      "sha256": "89085610e116d2cb04b867f477f26657dbdc3e578a1e4248c958af4490364603",
+      "layers": [
+        {
+          "rate": 1.0,
+          "gain": 1.0,
+          "startOffsetSec": 0.0
+        }
+      ],
+      "title": "Wind Loop",
+      "creator": "Jonathan Shaw (InspectorJ); loop by AntumDeluge",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "sourceUrl": "https://opengameart.org/content/wind-loop",
+      "modified": true,
+      "attribution": "\"Wind, Synthesized, A\" by Jonathan Shaw (InspectorJ), https://freesound.org/people/InspectorJ/sounds/376415/. Loop created by AntumDeluge (\"Wind Loop\", https://opengameart.org/content/wind-loop), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Modified for Focus Quest: mono, 0.4 s baked loop crossfade, high-pass 20 Hz, level adjusted, Opus 48 kbps."
+    },
+    {
+      "id": "campfire",
+      "file": "campfire.ogg",
+      "codec": "ogg-opus",
+      "channels": 1,
+      "sampleRate": 48000,
+      "loopStartSec": 0,
+      "loopEndSec": 12.4255,
+      "fileDurationSec": 12.9255,
+      "bytes": 72221,
+      "sha256": "2779b4b9f83a82a67f4dd82dce7a5f2774fec1c0dfaa3b41e66f89662b8a8741",
+      "layers": [
+        {
+          "rate": 1.0,
+          "gain": 0.7071,
+          "startOffsetSec": 0.0
+        },
+        {
+          "rate": 0.973,
+          "gain": 0.7071,
+          "startOffsetSec": 5.3
+        }
+      ],
+      "title": "Ambiance_Campfire_Loop_Stereo",
+      "creator": "Nox_Sound",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceUrl": "https://freesound.org/s/558967/",
+      "modified": true,
+      "attribution": "\"Ambiance_Campfire_Loop_Stereo\" by Nox_Sound (Freesound, https://freesound.org/s/558967/), CC0 1.0. Modified for Focus Quest: mono, 0.3 s baked loop crossfade, high-pass 25 Hz, level adjusted, Opus 48 kbps."
+    }
+  ]
+}

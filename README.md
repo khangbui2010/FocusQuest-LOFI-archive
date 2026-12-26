@@ -63,3 +63,47 @@ Sau đó mở trình duyệt tại `http://127.0.0.1:4173` (công cụ chỉ l�
 2. Tích chọn các bài muốn xóa rồi bấm **Xóa bài đã chọn**, hoặc bấm **Xóa tất cả** (phải gõ đúng `XOA` để xác nhận; danh mục rỗng `tracks: []` vẫn hợp lệ).
 3. Công cụ xóa `docs/meta/<id>.json`, chạy lại `scripts/build-catalog.mjs` để cập nhật `docs/tracks.json` và `docs/LICENSES.md` trước, rồi mới xóa tệp `.mp3` trên đĩa (nếu có).
 4. Mở bảng **Git cục bộ**, bấm **Commit** (công cụ dùng `git rm --sparse` cho `docs/meta/<id>.json` và `docs/tracks/<file>.mp3`, kể cả khi `.mp3` không nằm trên đĩa) rồi bấm **Push**.
+
+---
+
+## Ambience (âm thanh nền)
+
+Kho cũng lưu trữ các bản thu âm thanh nền (mưa, gió, lửa trại) phục vụ tiện ích **Focus Quest** qua GitHub Pages, tách biệt khỏi danh mục nhạc `.mp3`.
+
+### Cấu trúc & URL công khai
+
+```text
+docs/ambience/
+├── README.md
+└── v1/
+    ├── ambience.json
+    ├── CREDITS.md
+    ├── rain.ogg
+    ├── wind.ogg
+    └── campfire.ogg
+```
+
+- **Manifest công khai**: `https://khangbui2010.github.io/FocusQuest-LOFI-archive/ambience/v1/ambience.json` (các tệp `.ogg` nằm cùng thư mục `/ambience/v1/`).
+- **Quy tắc bất biến**: thư mục `v1` là **bất biến**. Sau này nếu cần thay đổi nội dung hoặc thêm/bớt âm thanh, phải tạo thư mục phiên bản mới (ví dụ `docs/ambience/v2/`), không ghi đè `v1`.
+
+### Cách thêm kênh mới (ở phiên bản mới)
+
+1. Tạo thư mục phiên bản mới (ví dụ `docs/ambience/v2/`).
+2. Đặt các tệp `.ogg` mono Opus đã chuẩn hóa vào thư mục phiên bản mới.
+3. Tạo/cập nhật `ambience.json` trong thư mục đó với đầy đủ thông tin từng kênh, bao gồm `bytes` và `sha256` chính xác của từng tệp, cùng `CREDITS.md`.
+4. Chạy kiểm tra tính toàn vẹn:
+   ```bash
+   npm run verify:ambience
+   ```
+5. Công cụ upload cục bộ (`npm run upload`) hiện chỉ nhận `.mp3`, vì vậy các tệp ambience được thêm thủ công bằng:
+   ```bash
+   git add docs/ambience
+   ```
+   (không dùng `git add -A`).
+
+### Quy tắc giấy phép
+
+- Chỉ chấp nhận cùng danh sách giấy phép với kho nhạc: `CC0-1.0`, `CC-BY-4.0`, `CC-BY-3.0`, `CC-BY-SA-3.0`, `CC-BY-SA-4.0`.
+- Không chấp nhận tài sản có điều khoản **NC** (NonCommercial) hoặc **ND** (NoDerivatives).
+- Các mục `CC-BY*` / `CC-BY-SA*` bắt buộc có `attribution` không rỗng; `licenseUrl` và `sourceUrl` phải dùng `https://`.
+
